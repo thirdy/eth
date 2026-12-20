@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eth.thirdy.dev</title>
+<link rel="stylesheet" href="shared.css" />
+<link rel="stylesheet" href="trader.css" />
+</head>
+<body>
+
+<header>
+  <div class="brand">eth.thirdy.dev <span>· personal Ethereum tools</span></div>
+  <nav id="nav">
+    <a href="#/trader" data-view="trader">Trader</a>
+    <!-- future tools: <a href="#/foo" data-view="foo">Foo</a> -->
+  </nav>
+</header>
+
+<main id="app">
+  <!-- view injected here -->
+  <div class="empty" id="loading">Loading…</div>
+</main>
+
+<script>
+/* ============================================================
+   SPA shell — hash router that loads <view>.html into <main>.
+   To add a tool: create foo.html + foo.js, add nav link above,
+   and add "foo" to VIEWS below (optional — it's derived from nav).
+   ============================================================ */
+const VIEWS = ["trader"];
+const DEFAULT_VIEW = "trader";
+
+const app = document.getElementById("app");
+const loadedScripts = new Set();
+let currentView = null;
+
+function loadScript(src){
+  if(loadedScripts.has(src)) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => { loadedScripts.add(src); resolve(); };
+    s.onerror = () => reject(new Error("Failed to load " + src));
+    document.body.appendChild(s);
+  });
+}
+
+async function loadView(name){
+  if(currentView === name) return;
+  currentView = name;
+  app.innerHTML = '<div class="empty">Loading…</div>';
+  try{
+    const res = await fetch(name + ".html", {cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    app.innerHTML = await res.text();
+    await loadScript(name + ".js");
+    document.querySelectorAll("#nav a[data-view]").forEach(a=>{
+      a.classList.toggle("active", a.dataset.view === name);
+    });
+    // Let the tool's script know it's mounted
+    window.dispatchEvent(new CustomEvent("view:ready", { detail: { view: name } }));
+  }catch(err){
+    app.innerHTML = '<div class="err" style="padding:16px">Failed to load view: ' + err.message + '</div>';
+  }
+}
+
+function route(){
+  const hash = (location.hash || "").replace(/^#\/?/, "");
+  const view = VIEWS.includes(hash) ? hash : DEFAULT_VIEW;
+  loadView(view);
+}
+
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

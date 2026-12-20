@@ -1,0 +1,91 @@
+<section id="view-trader" data-view="trader">
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div class="price" id="livePrice">—</div>
+        <div class="sub" style="margin:0" id="priceSub">loading…</div>
+      </div>
+      <div style="text-align:right">
+        <div id="sourcePill" class="pill muted">—</div>
+        <div class="sub" style="margin:4px 0 0" id="updatedAt"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="btnRefresh">Refresh</button>
+      <div class="row" style="gap:6px">
+        <button class="curBtn" data-cur="USD">USD</button>
+        <button class="curBtn" data-cur="PHP">PHP</button>
+        <button class="curBtn active" data-cur="BOTH">Both</button>
+      </div>
+    </div>
+    <div id="errorBox" class="err hidden" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Zone map</h2>
+    <div class="zone-bar" id="zoneBar">
+      <div class="zone-marker" id="zoneMarker" style="left:50%"></div>
+    </div>
+    <div class="row" style="justify-content:space-between;font-size:12px;color:var(--muted)">
+      <span id="floorLabel">—</span>
+      <span id="midLabel">—</span>
+      <span id="ceilLabel">—</span>
+    </div>
+    <table style="margin-top:14px">
+      <thead><tr><th>Zone</th><th>Range</th><th>What it means</th></tr></thead>
+      <tbody id="zoneTable"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Zone confirmation</h2>
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div>
+        <div class="big-status" id="confStatus">—</div>
+        <div class="sub" style="margin:2px 0 0" id="confDesc">—</div>
+      </div>
+      <div style="text-align:right">
+        <div class="price" style="font-size:24px" id="confPct">—</div>
+        <div class="sub" style="margin:0">confidence</div>
+      </div>
+    </div>
+    <div class="confidence-track"><div class="confidence-fill" id="confFill" style="width:0%"></div></div>
+    <div class="kv" style="margin-top:12px"><span>Safety tax</span><span class="mono" id="safetyTax">—</span></div>
+    <div class="kv"><span>Why</span><span id="confWhy" style="text-align:right;max-width:60%">—</span></div>
+    <div class="note">Confidence 0% = price in zone but still falling (catching a knife). 100% = 1H candle closed above prior high inside the zone and held. Higher confidence = higher safety tax (worse entry price).</div>
+  </div>
+
+  <div class="card">
+    <h2>Indicators (1D)</h2>
+    <div class="kv"><span>20-day SMA (Bollinger mid)</span><span class="mono" id="sma20">—</span></div>
+    <div class="kv"><span>Bollinger upper (2σ)</span><span class="mono" id="bbUpper">—</span></div>
+    <div class="kv"><span>Bollinger lower (2σ)</span><span class="mono" id="bbLower">—</span></div>
+    <div class="kv"><span>50-day SMA (trend wall)</span><span class="mono" id="sma50">—</span></div>
+    <div class="kv"><span>Trend</span><span id="trendState">—</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Position tracker</h2>
+    <div class="row">
+      <div class="grow">
+        <label>Buy price (USD)</label>
+        <input id="buyPrice" type="number" step="0.01" placeholder="e.g. 1410" />
+      </div>
+      <div class="grow">
+        <label>Sell price (USD, optional)</label>
+        <input id="sellPrice" type="number" step="0.01" placeholder="leave blank to track open" />
+      </div>
+      <div class="grow">
+        <label>Amount (ETH, optional)</label>
+        <input id="amount" type="number" step="0.0001" placeholder="e.g. 0.5" />
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="btnSavePos">Save position</button>
+      <button id="btnClearPos">Clear</button>
+    </div>
+    <div id="posResult" style="margin-top:14px"></div>
+  </div>
+
+</section>
